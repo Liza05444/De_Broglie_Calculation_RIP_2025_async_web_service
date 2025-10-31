@@ -66,17 +66,17 @@ def calculation_callback(task):
 
 @api_view(['POST'])
 def calculate_de_broglie_lengths(request):
-    if "calculations" not in request.data.keys():
+    if "de_broglie_calculations" not in request.data.keys():
         return Response(
-            {"error": "calculations field is required"},
+            {"error": "поле de_broglie_calculations обязательно"},
             status=status.HTTP_400_BAD_REQUEST
         )
     
-    calculations = request.data["calculations"]
+    calculations = request.data["de_broglie_calculations"]
     
     if not isinstance(calculations, list):
         return Response(
-            {"error": "calculations must be a list"},
+            {"error": "de_broglie_calculations должен быть списком"},
             status=status.HTTP_400_BAD_REQUEST
         )
     
@@ -86,6 +86,6 @@ def calculate_de_broglie_lengths(request):
             task.add_done_callback(calculation_callback)
     
     return Response(
-        {"message": "calculations started"},
+        {"message": "расчет длины волны де Бройля для частиц начат"},
         status=status.HTTP_200_OK
     )
